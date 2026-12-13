@@ -1,0 +1,19 @@
+# Doxygen configuration for the W25Q16DV driver. Run `make docs`.
+# Only non-default settings are listed.
+
+PROJECT_NAME           = "W25Q16DV Driver"
+PROJECT_BRIEF          = "Portable C99 driver for the Winbond W25Q16DV SPI NOR flash"
+OUTPUT_DIRECTORY       = build/docs
+INPUT                  = README.md include port/ti_rtos/w25q16dv_port_tirtos.h
+USE_MDFILE_AS_MAINPAGE = README.md
+FILE_PATTERNS          = *.h *.md
+RECURSIVE              = NO
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_COLORSTYLE        = LIGHT
+QUIET                  = YES

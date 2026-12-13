@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: make test
+      - name: AddressSanitizer + UBSan
+        run: make clean sanitize
+      - name: Host demo
+        run: make example
+      - name: TI-RTOS port type-check
+        run: make port-check
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Line coverage of src/w25q16dv.c
+        run: make coverage | tee coverage.txt
+      - name: Require 100% line coverage
+        run: grep -q "Lines executed:100.00%" coverage.txt
+
+  docs:
+    name: API docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+      - name: Generate
+        run: make docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-docs
+          path: build/docs/html
