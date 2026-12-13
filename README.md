@@ -3,6 +3,8 @@
 [![CI](https://github.com/carlin54/W25Q16DV-driver/actions/workflows/ci.yml/badge.svg)](https://github.com/carlin54/W25Q16DV-driver/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+![The driver's test suite, coverage report and demo running against the simulated flash chip](docs/demo.gif)
+
 A portable, dependency-free C99 driver for the **Winbond W25Q16DV**, a 16 Mbit
 (2 MiB) SPI NOR flash chip. The driver has no global state and does no
 dynamic allocation. It talks to hardware only through three function pointers
@@ -35,6 +37,7 @@ test/w25q16dv_sim.[ch]        Behavioural model of the chip used by the tests
 test/test_w25q16dv.c          Unit tests
 test/stubs/                   TI SDK header stand-ins for compile-checking the port
 examples/host_demo.c          End-to-end usage example that runs on a PC
+docs/                         Demo GIF and the script that renders it from real output
 ```
 
 ## Quick start
